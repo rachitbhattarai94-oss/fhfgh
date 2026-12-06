@@ -1,0 +1,13 @@
+name: DonutEconomy
+version: 1.0.0
+main: com.example.donuteconomy.DonutEconomy
+api-version: '1.21'
+description: Money, shards, /sell, /shop, auction house - every name is configurable.
+# Commands are registered dynamically from config.yml so they can be renamed.
+permissions:
+  donuteconomy.use:
+    description: Use player commands
+    default: true
+  donuteconomy.admin:
+    description: Use the admin /eco command
+    default: op

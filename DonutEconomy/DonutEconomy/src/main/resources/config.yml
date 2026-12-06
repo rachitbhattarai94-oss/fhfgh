@@ -1,0 +1,221 @@
+# =====================================================================
+#  DonutEconomy config
+#  - Text uses MiniMessage: https://docs.advntr.dev/minimessage/format.html
+#  - Placeholders usable in ANY text:
+#      {prefix} {money} {shards} {money_symbol} {shards_symbol} {cmd_<commandkey>}
+#  - Edit this file then /eco reload, or change things in-game:
+#      /eco name money Coins          /eco symbol shards ⛁
+#      /eco cmdname balance wallet    /eco config set <path> <value>
+# =====================================================================
+
+prefix: "<gradient:#ff9a3c:#ffd23c><bold>Donut</bold></gradient> <dark_gray>»</dark_gray> "
+
+currency:
+  money:
+    name: "Money"
+    symbol: "$"
+    starting-balance: 1000
+  shards:
+    name: "Shards"
+    symbol: "✦"
+    starting-balance: 0
+
+format:
+  compact: true        # true = 1.5K / 2M / 3B, false = 1,500.00
+
+pay:
+  minimum: 1
+
+baltop:
+  size: 10
+
+# Command names / aliases. "key" (e.g. balance) never changes, "name" is what players type.
+commands:
+  balance:
+    name: balance
+    aliases: [bal, money]
+    description: "Check your balance"
+    enabled: true
+  pay:
+    name: pay
+    aliases: []
+    description: "Send money to a player"
+    enabled: true
+  baltop:
+    name: baltop
+    aliases: [leaderboard]
+    description: "Richest players"
+    enabled: true
+  shards:
+    name: shards
+    aliases: []
+    description: "Check / send shards"
+    enabled: true
+  sell:
+    name: sell
+    aliases: []
+    description: "Sell items"
+    enabled: true
+  shop:
+    name: shop
+    aliases: []
+    description: "Open the shop"
+    enabled: true
+  auction:
+    name: ah
+    aliases: [auction, auctionhouse]
+    description: "Auction house"
+    enabled: true
+  eco:
+    name: eco
+    aliases: [economy]
+    description: "Admin economy command"
+    enabled: true
+
+messages:
+  no-permission: "{prefix}<red>You don't have permission to do that."
+  player-only: "{prefix}<red>Only players can use this."
+  player-not-found: "{prefix}<red>Player <white>{player}</white> not found."
+  invalid-amount: "{prefix}<red>Enter a valid amount, like <white>500</white>, <white>2.5k</white> or <white>1m</white>."
+  usage: "{prefix}<red>Usage: <gray>{usage}"
+  not-enough: "{prefix}<red>You don't have enough <white>{currency}</white>."
+  balance-self: "{prefix}<gray>Balance: <green>{amount}"
+  balance-other: "{prefix}<yellow>{player}<gray>'s balance: <green>{amount}"
+  shards-self: "{prefix}<gray>{shards}: <aqua>{amount}"
+  shards-other: "{prefix}<yellow>{player}<gray>'s {shards}: <aqua>{amount}"
+  pay-sent: "{prefix}<gray>You sent <green>{amount}</green> to <yellow>{player}</yellow>."
+  pay-received: "{prefix}<yellow>{player}</yellow> <gray>sent you <green>{amount}</green>."
+  pay-self: "{prefix}<red>You can't pay yourself."
+  pay-minimum: "{prefix}<red>The minimum is <white>{amount}</white>."
+  baltop-header: "<dark_gray><strikethrough>        </strikethrough> <gold><bold>Top {money}</bold> <dark_gray><strikethrough>        </strikethrough>"
+  baltop-line: " <gold>#{rank} <yellow>{player} <dark_gray>- <green>{amount}"
+  baltop-empty: "{prefix}<gray>Nobody has any {money} yet."
+  eco-help: "{prefix}<gold>Admin commands:<newline><gray>/{label} give|take|set <money|shards> <player> <amount><newline>/{label} name <money|shards> <name><newline>/{label} symbol <money|shards> <symbol><newline>/{label} cmdname <commandkey> <newname><newline>/{label} config get|set <path> [value]<newline>/{label} reload"
+  eco-given: "{prefix}<gray>Gave <green>{amount}</green> to <yellow>{player}</yellow>."
+  eco-taken: "{prefix}<gray>Took <green>{amount}</green> from <yellow>{player}</yellow>."
+  eco-set: "{prefix}<gray>Set <yellow>{player}</yellow>'s balance to <green>{amount}</green>."
+  eco-reloaded: "{prefix}<green>Config reloaded and commands re-registered."
+  eco-updated: "{prefix}<gray>Set <white>{path}</white> to <white>{value}</white>."
+  eco-bad-command: "{prefix}<red>Unknown command key or invalid name (use letters, numbers, _ or -)."
+  sell-success: "{prefix}<gray>Sold <white>{count}</white> item(s) for <green>{amount}</green>."
+  sell-nothing: "{prefix}<red>Nothing here can be sold."
+  shop-bought: "{prefix}<gray>Bought <white>{qty}x {item}</white> for <green>{price}</green>."
+  ah-listed: "{prefix}<gray>Listed <white>{amount}x {item}</white> for <green>{price}</green>."
+  ah-no-item: "{prefix}<red>Hold the item you want to sell."
+  ah-price-range: "{prefix}<red>Price must be between <white>{min}</white> and <white>{max}</white>."
+  ah-max-listings: "{prefix}<red>You can only have <white>{max}</white> active listings."
+  ah-gone: "{prefix}<red>That listing is no longer available."
+  ah-own: "{prefix}<red>You can't buy your own listing."
+  ah-right-click-cancel: "{prefix}<gray>Right-click your own listing to cancel it."
+  ah-cancelled: "{prefix}<gray>Listing cancelled, item returned."
+  ah-bought: "{prefix}<gray>Bought <white>{amount}x {item}</white> for <green>{price}</green>."
+  ah-sold: "{prefix}<yellow>{buyer}</yellow> <gray>bought your <white>{amount}x {item}</white>. You received <green>{price}</green>."
+  ah-expired: "{prefix}<gray>One of your listings expired. Use <white>/{cmd_auction} collect</white>."
+  ah-collected: "{prefix}<gray>Collected <white>{count}</white> item(s)."
+  ah-nothing-to-collect: "{prefix}<red>You have nothing to collect."
+  ah-pending-join: "{prefix}<gray>You have <yellow>{count}</yellow> expired item(s) waiting. Use <white>/{cmd_auction} collect</white>."
+
+sell:
+  gui-title: "<gradient:#ff9a3c:#ffd23c><bold>Sell Items</bold>"
+  gui-rows: 5
+  multiplier: 1.0         # global sell multiplier (e.g. 2.0 for a 2x event)
+  prices:                 # price per single item
+    COBBLESTONE: 1
+    STONE: 2
+    OAK_LOG: 3
+    COAL: 15
+    COPPER_INGOT: 10
+    IRON_INGOT: 30
+    GOLD_INGOT: 50
+    REDSTONE: 8
+    LAPIS_LAZULI: 8
+    DIAMOND: 250
+    EMERALD: 120
+    NETHERITE_INGOT: 4000
+    WHEAT: 3
+    CARROT: 3
+    POTATO: 3
+    BONE: 5
+    GUNPOWDER: 12
+    ENDER_PEARL: 60
+    BLAZE_ROD: 40
+
+shop:
+  title: "<gold><bold>Shop</bold>"
+  rows: 3
+  back-name: "<red>← Back"
+  lore:
+    - "<gray>Price: <white>{price}"
+    - ""
+    - "<yellow>Click: <white>buy 1"
+    - "<yellow>Shift-click: <white>buy 64 <gray>({price64})"
+  categories:
+    blocks:
+      slot: 10
+      icon: GRASS_BLOCK
+      name: "<green><bold>Blocks</bold>"
+      lore: ["<gray>Click to browse"]
+      items:
+        DIRT: { price: 1 }
+        COBBLESTONE: { price: 1 }
+        STONE: { price: 2 }
+        SAND: { price: 2 }
+        GLASS: { price: 4 }
+        OAK_LOG: { price: 5 }
+    gear:
+      slot: 12
+      icon: DIAMOND_SWORD
+      name: "<red><bold>Combat</bold>"
+      lore: ["<gray>Click to browse"]
+      items:
+        ARROW: { price: 3 }
+        EXPERIENCE_BOTTLE: { price: 40 }
+        ENDER_PEARL: { price: 150 }
+        GOLDEN_APPLE: { price: 200 }
+    food:
+      slot: 14
+      icon: COOKED_BEEF
+      name: "<yellow><bold>Food</bold>"
+      lore: ["<gray>Click to browse"]
+      items:
+        BREAD: { price: 4 }
+        COOKED_BEEF: { price: 6 }
+        GOLDEN_CARROT: { price: 15 }
+    shardshop:
+      slot: 16
+      icon: PRISMARINE_SHARD
+      name: "<aqua><bold>{shards} Shop</bold>"
+      title: "<aqua><bold>{shards} Shop</bold>"
+      lore: ["<gray>Spend your {shards}"]
+      items:
+        TOTEM_OF_UNDYING: { price: 25, currency: shards }
+        BEACON: { price: 100, currency: shards }
+        ELYTRA: { price: 500, currency: shards }
+
+auction:
+  title: "<gold><bold>Auction House</bold> <gray>({page}/{pages})"
+  confirm-title: "<gold><bold>Confirm Purchase</bold>"
+  duration-hours: 48
+  max-listings: 5
+  min-price: 1
+  max-price: 1000000000000
+  sale-tax-percent: 5
+  buttons:
+    previous: "<yellow>← Previous page"
+    next: "<yellow>Next page →"
+    page: "<gray>Page <white>{page}<gray>/<white>{pages}"
+    confirm: "<green><bold>CONFIRM</bold>"
+    cancel: "<red><bold>CANCEL</bold>"
+  lore:
+    - ""
+    - "<gray>Price: <green>{price}"
+    - "<gray>Seller: <yellow>{seller}"
+    - "<gray>Expires in: <white>{time}"
+    - ""
+    - "<yellow>Click to buy"
+  lore-own:
+    - ""
+    - "<gray>Price: <green>{price}"
+    - "<gray>Expires in: <white>{time}"
+    - ""
+    - "<red>Right-click to cancel"
